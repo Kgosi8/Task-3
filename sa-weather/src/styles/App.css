@@ -1,0 +1,417 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f5ede0;
+  font-family: 'Outfit', sans-serif;
+  min-height: 100vh;
+  color: #1a1008;
+}
+
+.wrapper {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+
+/* ── Header ── */
+.app-header {
+  margin-bottom: 28px;
+}
+
+.app-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a1008;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+.app-header p {
+  font-size: 13px;
+  color: #8a6a4a;
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+/* ── Search ── */
+.search-area {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.search-area input {
+  flex: 1;
+  border: 2px solid #d4b896;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-family: 'Outfit', sans-serif;
+  background: #fffaf5;
+  color: #1a1008;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-area input:focus {
+  border-color: #c4622d;
+}
+
+.search-area input::placeholder {
+  color: #b89070;
+}
+
+.search-area button {
+  background: #c4622d;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-size: 14px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.search-area button:hover {
+  background: #a84f22;
+}
+
+.search-area button:disabled {
+  background: #c4a080;
+  cursor: not-allowed;
+}
+
+/* ── Error ── */
+.error-msg {
+  font-size: 12.5px;
+  color: #c0392b;
+  margin-bottom: 14px;
+  padding: 8px 12px;
+  background: #fde8e8;
+  border-radius: 8px;
+  border-left: 3px solid #c0392b;
+}
+
+/* ── Quick city buttons ── */
+.quick-btns {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  margin-top: 10px;
+}
+
+.quick-btns button {
+  background: #fffaf5;
+  border: 1.5px solid #d4b896;
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-family: 'Outfit', sans-serif;
+  color: #6b4226;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.quick-btns button:hover {
+  background: #c4622d;
+  color: #fff;
+  border-color: #c4622d;
+}
+
+/* ── Main weather card ── */
+.weather-card {
+  background: #fff8f0;
+  border-radius: 18px;
+  border: 1.5px solid #e2c9a8;
+  overflow: hidden;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 24px rgba(100, 50, 10, 0.08);
+}
+
+.card-top {
+  padding: 26px 24px 20px;
+  background: linear-gradient(160deg, #c4622d 0%, #e08030 100%);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* decorative circle */
+.card-top::after {
+  content: '';
+  position: absolute;
+  right: -40px;
+  top: -40px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+
+.city-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.city-name {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+}
+
+.province-tag {
+  font-size: 11px;
+  opacity: 0.75;
+  margin-top: 3px;
+  font-weight: 400;
+}
+
+.date-time {
+  text-align: right;
+  font-size: 11px;
+  opacity: 0.8;
+  font-family: 'Roboto Mono', monospace;
+  line-height: 1.6;
+}
+
+.temp-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.big-icon {
+  font-size: 56px;
+  line-height: 1;
+}
+
+.temp-right {
+  flex: 1;
+}
+
+.main-temp {
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.unit-switch {
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: #fff;
+  border-radius: 4px;
+  padding: 2px 6px;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  margin-left: 6px;
+  vertical-align: middle;
+  transition: background 0.2s;
+}
+
+.unit-switch:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.condition {
+  font-size: 14px;
+  opacity: 0.88;
+  text-transform: capitalize;
+  margin-top: 2px;
+}
+
+.feels {
+  font-size: 12px;
+  opacity: 0.68;
+  margin-top: 3px;
+  font-family: 'Roboto Mono', monospace;
+}
+
+/* ── Stats row ── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid #e9d5bc;
+}
+
+.stat {
+  padding: 14px 8px;
+  text-align: center;
+  border-right: 1px solid #e9d5bc;
+}
+
+.stat:last-child {
+  border-right: none;
+}
+
+.stat-emoji {
+  font-size: 18px;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.stat-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: #3d1f08;
+  display: block;
+  font-family: 'Roboto Mono', monospace;
+}
+
+.stat-lbl {
+  font-size: 9px;
+  color: #9a7355;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: block;
+  margin-top: 2px;
+}
+
+/* ── Forecast section ── */
+.forecast-wrap {
+  background: #fff8f0;
+  border-radius: 18px;
+  border: 1.5px solid #e2c9a8;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(100, 50, 10, 0.05);
+}
+
+.forecast-title {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #9a7355;
+  padding: 14px 18px 10px;
+  border-bottom: 1px solid #e9d5bc;
+}
+
+.forecast-days {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.fc-day-col {
+  padding: 14px 6px;
+  text-align: center;
+  border-right: 1px solid #eedec8;
+  transition: background 0.15s;
+}
+
+.fc-day-col:last-child {
+  border-right: none;
+}
+
+.fc-day-col:hover {
+  background: #fdf0e2;
+}
+
+.fc-label {
+  font-size: 10px;
+  color: #9a7355;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  display: block;
+  margin-bottom: 7px;
+}
+
+.fc-icon {
+  font-size: 24px;
+  display: block;
+  margin-bottom: 7px;
+}
+
+.fc-hi {
+  font-size: 13px;
+  font-weight: 600;
+  color: #3d1f08;
+  display: block;
+  font-family: 'Roboto Mono', monospace;
+}
+
+.fc-lo {
+  font-size: 11px;
+  color: #b89070;
+  display: block;
+  margin-top: 2px;
+  font-family: 'Roboto Mono', monospace;
+}
+
+/* ── Loading state ── */
+.loading-box {
+  padding: 40px;
+  text-align: center;
+  color: #9a7355;
+  font-size: 14px;
+}
+
+.spinner {
+  display: inline-block;
+  font-size: 28px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 10px;
+}
+
+/* ── Empty state ── */
+.empty-box {
+  text-align: center;
+  padding: 50px 20px;
+  color: #b89070;
+}
+
+.empty-box .big {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.empty-box h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #6b4226;
+  margin-bottom: 4px;
+}
+
+.empty-box p {
+  font-size: 13px;
+}
+
+/* ── Animations ── */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.35s ease;
+}
+
+/* ── Mobile ── */
+@media (max-width: 420px) {
+  .main-temp { font-size: 52px; }
+  .big-icon  { font-size: 44px; }
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(2) { border-right: none; }
+  .stat:nth-child(3) { border-top: 1px solid #e9d5bc; }
+  .stat:nth-child(4) { border-top: 1px solid #e9d5bc; }
+}
